@@ -1,0 +1,119 @@
+﻿@import "tailwindcss";
+
+/* Classe .dark su <html> attiva il dark mode (non media query) */
+@variant dark (.dark &);
+
+@theme {
+  --color-background: #FAF7F2;
+  --color-surface: #FFFFFF;
+  --color-foreground: #1A1A1A;
+  --color-forest: #2D4A3E;
+  --color-gold: #C4956A;
+  --color-gold-dark: #9B7350;
+
+  --font-display: "Libre Baskerville", serif;
+  --font-body: "DM Sans", sans-serif;
+
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
+  --radius-3xl: 24px;
+}
+
+/* Dark mode CSS variables - outside @layer to have max priority */
+.dark {
+  --color-background: #1C1917;
+  --color-surface: #292524;
+  --color-foreground: #F0EBE3;
+  --color-forest: #7FC4A8;
+  --color-gold: #D4A876;
+  --color-gold-dark: #C4956A;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+    font-family: var(--font-body);
+  }
+
+  .dark {
+    color-scheme: dark;
+  }
+
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+@layer utilities {
+  .safe-area-pb {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Badge semantic classes - light mode in @layer components */
+@layer components {
+  .badge-da-leggere  { background-color: #FEF3C7; color: #92400E; }
+  .badge-in-lettura  { background-color: #DBEAFE; color: #1E40AF; }
+  .badge-completato  { background-color: #D1FAE5; color: #065F46; }
+  .badge-abbandonato { background-color: #FEE2E2; color: #991B1B; }
+  .badge-alta        { background-color: #FEE2E2; color: #991B1B; }
+  .badge-media       { background-color: #FEF3C7; color: #92400E; }
+  .badge-bassa       { background-color: #D1FAE5; color: #065F46; }
+}
+
+/* Dark mode badges - unlayered = max priority over Tailwind utilities */
+.dark .badge-da-leggere  { background-color: rgb(120 53 15 / 0.3);  color: #FCD34D; }
+.dark .badge-in-lettura  { background-color: rgb(30 58 138 / 0.3);  color: #93C5FD; }
+.dark .badge-completato  { background-color: rgb(6 78 59 / 0.3);    color: #6EE7B7; }
+.dark .badge-abbandonato { background-color: rgb(127 29 29 / 0.3);  color: #FCA5A5; }
+.dark .badge-alta        { background-color: rgb(127 29 29 / 0.3);  color: #FCA5A5; }
+.dark .badge-media       { background-color: rgb(120 53 15 / 0.3);  color: #FCD34D; }
+.dark .badge-bassa       { background-color: rgb(6 78 59 / 0.3);    color: #6EE7B7; }
+
+/* Primary button: in dark mode forest=#7FC4A8 (light), needs dark text (11.5:1) */
+.dark .btn-primary { color: #1A1A1A; }
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slide-in-from-right {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+@keyframes zoom-in-95 {
+  from { transform: scale(0.95); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.animate-in {
+  animation-duration: 200ms;
+  animation-timing-function: ease-out;
+  animation-fill-mode: forwards;
+}
+
+.fade-in             { animation-name: fade-in; }
+.slide-in-from-right { animation-name: slide-in-from-right; }
+.zoom-in-95          { animation-name: zoom-in-95; }

@@ -1,0 +1,45 @@
+import { useState, useEffect, useCallback } from 'react';
+import * as bookService from '../services/bookService';
+import type { Book } from '../types';
+
+export function useBooks() {
+  const [books, setBooks] = useState<Book[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  const fetchBooks = useCallback(async () => {
+    try {
+      setLoading(true);
+      setError(null);
+      const data = await bookService.getBooks();
+      setBooks(data);
+    } catch (err) {
+      setError('Errore nel caricamento dei libri');
+      console.error(err);
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    fetchBooks();
+  }, [fetchBooks]);
+
+  const addBook = async (book: Omit<Book, 'id' | 'addedAt' | 'updatedAt'>) => {
+    const id = await bookService.addBook(book);
+    await fetchBooks();
+    return id;
+  };
+
+  const updateBook = async (id: string, data: Partial<Book>) => {
+    await bookService.updateBook(id, data);
+    await fetchBooks();
+  };
+
+  const deleteBook = async (id: string) => {
+    setBooks((prev) => prev.filter((b) => b.id !== id));
+    await bookService.deleteBook(id);
+  };
+
+  return { books, loading, error, fetchBooks, addBook, updateBook, deleteBook };
+}
