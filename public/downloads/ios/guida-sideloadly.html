@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#2D4A3E" />
+    <meta name="description" content="Guida completa per installare MyBilly con Sideloadly su Windows." />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+    <title>Guida Sideloadly — MyBilly</title>
+    <style>
+      :root { color-scheme: light; font-family: "Nunito Sans", sans-serif; background: #faf7f2; color: #1a1a1a; }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: radial-gradient(circle at 90% 0, rgba(45,74,62,.1), transparent 30rem), #faf7f2; }
+      header { padding: 24px; border-bottom: 1px solid rgba(45,74,62,.1); background: rgba(250,247,242,.88); }
+      header a { color: #2d4a3e; font-weight: 700; text-decoration: none; }
+      main { width: min(100% - 32px, 820px); margin: 0 auto; padding: 56px 0 80px; }
+      h1, h2 { font-family: "Lora", serif; color: #2d4a3e; }
+      h1 { margin: 0 0 16px; font-size: clamp(2.3rem, 7vw, 4.5rem); line-height: 1.04; }
+      h2 { margin: 48px 0 14px; font-size: 1.55rem; }
+      p, li { font-size: 1.04rem; line-height: 1.72; color: rgba(26,26,26,.72); }
+      .lead { max-width: 700px; font-size: 1.15rem; }
+      .step-list { counter-reset: step; list-style: none; padding: 0; display: grid; gap: 14px; }
+      .step-list li { counter-increment: step; position: relative; padding: 19px 20px 19px 60px; border: 1px solid rgba(45,74,62,.1); border-radius: 18px; background: rgba(255,255,255,.85); }
+      .step-list li::before { content: counter(step); position: absolute; left: 18px; top: 18px; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; background: #2d4a3e; color: white; font-weight: 700; }
+      code { padding: 2px 6px; border-radius: 5px; background: rgba(45,74,62,.08); color: #2d4a3e; }
+      .callout { margin: 20px 0; padding: 18px 20px; border-left: 4px solid #c4956a; border-radius: 0 15px 15px 0; background: rgba(196,149,106,.12); }
+      .button { display: inline-flex; min-height: 52px; align-items: center; justify-content: center; margin-top: 20px; padding: 13px 20px; border-radius: 15px; background: #2d4a3e; color: white; font-weight: 700; text-decoration: none; }
+      a { color: #2d4a3e; }
+      @media (max-width: 580px) { main { padding-top: 36px; } .step-list li { padding-left: 56px; } }
+    </style>
+  </head>
+  <body>
+    <header><a href="/downloads/ios/">← Download MyBilly iOS</a></header>
+    <main>
+      <h1>Installa MyBilly con Sideloadly</h1>
+      <p class="lead">Una guida per Windows, senza Mac fisico. Sideloadly firma l’IPA con il tuo Apple ID e lo installa come vera app nativa sul tuo iPhone o iPad.</p>
+      <a class="button" href="/downloads/ios/MyBilly.ipa" download="MyBilly.ipa">Scarica MyBilly.ipa</a>
+
+      <h2>Prima di iniziare</h2>
+      <ul>
+        <li>PC Windows con accesso a Internet e cavo USB dati.</li>
+        <li>iPhone/iPad con iOS 15 o successivo.</li>
+        <li>Apple ID e, se abilitata, autenticazione a due fattori.</li>
+        <li>Sideloadly dal sito ufficiale: <a href="https://sideloadly.io">sideloadly.io</a>.</li>
+        <li>Versioni web di iTunes e iCloud; evita quelle Microsoft Store.</li>
+      </ul>
+
+      <h2>1. Installa il software sul PC</h2>
+      <ol class="step-list">
+        <li>Disinstalla, se presenti, le versioni Microsoft Store di iTunes e iCloud.</li>
+        <li>Installa le versioni standard di iTunes e iCloud per Windows dai siti ufficiali Apple.</li>
+        <li>Installa Sideloadly dal sito ufficiale e riavvia il PC.</li>
+        <li>Collega l’iPhone, sbloccalo e premi <strong>Autorizza questo computer</strong>.</li>
+        <li>Apri iTunes e controlla che il telefono sia rilevato.</li>
+      </ol>
+
+      <h2>2. Crea una password specifica Apple</h2>
+      <ol class="step-list">
+        <li>Apri <a href="https://account.apple.com">account.apple.com</a>.</li>
+        <li>Entra in <strong>Accesso e sicurezza → Password specifiche per le app</strong>.</li>
+        <li>Genera una password, ad esempio <strong>Sideloadly MyBilly</strong>.</li>
+        <li>Conservala temporaneamente: in Sideloadly la userai al posto della password Apple principale.</li>
+      </ol>
+
+      <h2>3. Firma e installa MyBilly</h2>
+      <ol class="step-list">
+        <li>Apri Sideloadly e seleziona il tuo iPhone.</li>
+        <li>Trascina nell’app il file <code>MyBilly.ipa</code> scaricato sopra.</li>
+        <li>Inserisci Apple ID e password specifica.</li>
+        <li>Verifica che il nome app sia <strong>MyBilly</strong> e premi <strong>Start</strong>.</li>
+        <li>Se richiesto, inserisci il codice di verifica Apple.</li>
+        <li>Attendi il messaggio di completamento.</li>
+      </ol>
+
+      <h2>4. Autorizza l’app sul telefono</h2>
+      <ol class="step-list">
+        <li>Su iOS 16+, apri <strong>Impostazioni → Privacy e sicurezza → Modalità sviluppatore</strong> e abilitala.</li>
+        <li>Riavvia se richiesto.</li>
+        <li>Apri <strong>Impostazioni → Generali → VPN e gestione dispositivo</strong>.</li>
+        <li>Seleziona il profilo del tuo Apple ID e premi <strong>Autorizza</strong>.</li>
+        <li>Apri MyBilly dalla schermata Home.</li>
+      </ol>
+      <div class="callout">Lo scanner ISBN richiederà il consenso per usare la fotocamera al primo utilizzo.</div>
+
+      <h2>Rinnovo ogni 7 giorni</h2>
+      <p>Con Apple ID gratuito, la firma dura circa sette giorni. Prima della scadenza collega l’iPhone e trascina nuovamente lo stesso IPA in Sideloadly usando lo stesso Apple ID. Se il Bundle ID non cambia, l’app viene aggiornata senza perdere i dati sincronizzati su Firestore.</p>
+
+      <h2>Rinnovo via Wi-Fi</h2>
+      <ol class="step-list">
+        <li>Collega inizialmente l’iPhone via USB e apri iTunes.</li>
+        <li>Abilita <strong>Sincronizza con questo iPhone tramite Wi-Fi</strong>.</li>
+        <li>Mantieni Sideloadly aperto o attivo in background.</li>
+        <li>PC e iPhone devono restare sulla stessa rete; il rinnovo USB resta comunque il metodo più affidabile.</li>
+      </ol>
+
+      <h2>Problemi frequenti</h2>
+      <ul>
+        <li><strong>Dispositivo non trovato:</strong> usa un cavo dati, autorizza il PC e verifica iTunes.</li>
+        <li><strong>Errore Apple ID:</strong> usa una password specifica e completa il codice 2FA.</li>
+        <li><strong>App non si apre:</strong> autorizza il profilo e abilita Modalità sviluppatore.</li>
+        <li><strong>Troppi identificativi:</strong> attendi il reset settimanale Apple o usa sempre lo stesso Apple ID.</li>
+      </ul>
+    </main>
+  </body>
+</html>

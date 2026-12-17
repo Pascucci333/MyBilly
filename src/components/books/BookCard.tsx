@@ -1,4 +1,8 @@
 import { useState } from 'react';
+<<<<<<< HEAD
+=======
+import { Layers } from 'lucide-react';
+>>>>>>> master
 import type { Book } from '../../types';
 import { LANGUAGE_FLAGS } from '../../utils/constants';
 import { USERS } from '../../utils/constants';
@@ -11,6 +15,11 @@ interface BookCardProps {
 export function BookCard({ book, onClick }: BookCardProps) {
   const [imgLoaded, setImgLoaded] = useState(false);
   const addedByUser = USERS.find((u) => u.id === book.addedBy);
+<<<<<<< HEAD
+=======
+  const isSeries = book.type === 'comic' && book.volumes && book.volumes.length > 0;
+  const volumeCount = isSeries ? book.volumes!.length : 0;
+>>>>>>> master
 
   return (
     <article
@@ -39,14 +48,35 @@ export function BookCard({ book, onClick }: BookCardProps) {
             <span className="font-display text-2xl text-forest/30">{book.title[0]}</span>
           </div>
         )}
+<<<<<<< HEAD
+=======
+        
+        {/* Badge lingua */}
+>>>>>>> master
         {book.language && (
           <span className="absolute top-2 right-2 text-sm bg-surface/90 backdrop-blur-sm rounded-full px-2 py-0.5">
             {LANGUAGE_FLAGS[book.language] ?? '🌐'}
           </span>
         )}
+<<<<<<< HEAD
       </div>
       <div className="p-3">
         <h3 className="font-medium text-sm text-foreground line-clamp-2 leading-tight">{book.title}</h3>
+=======
+        
+        {/* Badge volumi (per serie) */}
+        {isSeries && (
+          <span className="absolute bottom-2 left-2 inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-forest text-white text-xs font-semibold shadow-md">
+            <Layers size={12} />
+            {volumeCount} {volumeCount === 1 ? 'vol' : 'vol'}
+          </span>
+        )}
+      </div>
+      <div className="p-3">
+        <h3 className="font-medium text-sm text-foreground line-clamp-2 leading-tight">
+          {book.seriesTitle ?? book.title}
+        </h3>
+>>>>>>> master
         <p className="text-xs text-foreground/60 mt-1 line-clamp-1">
           {book.authors?.join(', ') || 'Autore sconosciuto'}
         </p>

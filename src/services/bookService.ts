@@ -8,6 +8,10 @@ import {
   deleteDoc,
   query,
   orderBy,
+<<<<<<< HEAD
+=======
+  where,
+>>>>>>> master
   serverTimestamp,
 } from 'firebase/firestore';
 import { db } from '../config/firebase';
@@ -15,8 +19,37 @@ import type { Book } from '../types';
 
 const COLLECTION = 'library';
 
+<<<<<<< HEAD
 export async function getBooks(): Promise<Book[]> {
   const q = query(collection(db, COLLECTION), orderBy('addedAt', 'desc'));
+=======
+/** Giulia e Alessio condividono la libreria: vedono tutti i libri. Gli altri vedono solo i propri. */
+const SHARED_LIBRARY_USERS = ['giulia', 'alessio'];
+
+export async function getBooks(userId?: string): Promise<Book[]> {
+  let q;
+  if (userId && SHARED_LIBRARY_USERS.includes(userId)) {
+    // Giulia/Alessio: vedono solo i libri della libreria condivisa (tra loro due)
+    q = query(collection(db, COLLECTION), where('addedBy', 'in', SHARED_LIBRARY_USERS), orderBy('addedAt', 'desc'));
+  } else if (userId) {
+    // Utenti personali: vedono solo i propri libri
+    q = query(collection(db, COLLECTION), where('addedBy', '==', userId), orderBy('addedAt', 'desc'));
+  } else {
+    // Fallback senza userId
+    q = query(collection(db, COLLECTION), orderBy('addedAt', 'desc'));
+  }
+  const snapshot = await getDocs(q);
+  return snapshot.docs.map((d) => ({ id: d.id, ...d.data() }) as Book);
+}
+
+/** Recupera solo i libri della libreria condivisa (Giulia + Alessio) — usata dal Bookclub */
+export async function getSharedLibraryBooks(): Promise<Book[]> {
+  const q = query(
+    collection(db, COLLECTION),
+    where('addedBy', 'in', SHARED_LIBRARY_USERS),
+    orderBy('addedAt', 'desc')
+  );
+>>>>>>> master
   const snapshot = await getDocs(q);
   return snapshot.docs.map((d) => ({ id: d.id, ...d.data() }) as Book);
 }

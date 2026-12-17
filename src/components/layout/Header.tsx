@@ -14,7 +14,11 @@ export function Header() {
   };
 
   return (
+<<<<<<< HEAD
     <header className="sticky top-0 z-40 flex items-center justify-between px-4 md:px-6 h-14 bg-background/80 backdrop-blur-md border-b border-foreground/5">
+=======
+    <header className="safe-area-pt sticky top-0 z-40 flex items-center justify-between px-4 md:px-6 min-h-14 bg-background/80 backdrop-blur-md border-b border-foreground/5">
+>>>>>>> master
       <h1 className="font-display text-xl font-bold text-forest tracking-tight">MyBilly</h1>
 
       <div className="flex items-center gap-2">

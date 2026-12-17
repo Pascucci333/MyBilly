@@ -1,0 +1,8 @@
+const firebaseConfig = {
+  apiKey: "AIzaSyAwAMDs5iycEGMoMMMlLht8Q3dA8pHxVB4",
+  authDomain: "mybilly-11bbd.firebaseapp.com",
+  projectId: "mybilly-11bbd",
+  storageBucket: "mybilly-11bbd.firebasestorage.app",
+  messagingSenderId: "46606716917",
+  appId: "1:46606716917:web:4cc1d3656886387ff7dabc"
+};

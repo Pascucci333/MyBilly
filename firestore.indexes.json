@@ -1,4 +1,17 @@
 {
+<<<<<<< HEAD
   "indexes": [],
+=======
+  "indexes": [
+    {
+      "collectionGroup": "library",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "addedBy", "order": "ASCENDING" },
+        { "fieldPath": "addedAt", "order": "DESCENDING" }
+      ]
+    }
+  ],
+>>>>>>> master
   "fieldOverrides": []
 }

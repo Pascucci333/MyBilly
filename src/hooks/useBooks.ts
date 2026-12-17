@@ -2,7 +2,11 @@ import { useState, useEffect, useCallback } from 'react';
 import * as bookService from '../services/bookService';
 import type { Book } from '../types';
 
+<<<<<<< HEAD
 export function useBooks() {
+=======
+export function useBooks(userId?: string) {
+>>>>>>> master
   const [books, setBooks] = useState<Book[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -11,7 +15,11 @@ export function useBooks() {
     try {
       setLoading(true);
       setError(null);
+<<<<<<< HEAD
       const data = await bookService.getBooks();
+=======
+      const data = await bookService.getBooks(userId);
+>>>>>>> master
       setBooks(data);
     } catch (err) {
       setError('Errore nel caricamento dei libri');
@@ -19,7 +27,11 @@ export function useBooks() {
     } finally {
       setLoading(false);
     }
+<<<<<<< HEAD
   }, []);
+=======
+  }, [userId]);
+>>>>>>> master
 
   useEffect(() => {
     fetchBooks();

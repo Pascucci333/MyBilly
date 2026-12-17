@@ -1,9 +1,14 @@
+<<<<<<< HEAD
+=======
+import { useState } from 'react';
+>>>>>>> master
 import { useReadingHistory } from '../hooks/useReadingHistory';
 import { useBooks } from '../hooks/useBooks';
 import { useUserStore } from '../stores/userStore';
 import { StatsOverview } from '../components/stats/StatsOverview';
 import { MonthlyChart } from '../components/stats/MonthlyChart';
 import { DistributionChart } from '../components/stats/DistributionChart';
+<<<<<<< HEAD
 import { Skeleton } from '../components/ui/Skeleton';
 import { BookOpen, Zap } from 'lucide-react';
 
@@ -11,6 +16,19 @@ export default function StatsPage() {
   const currentUser = useUserStore((s) => s.currentUser);
   const { entries, loading: historyLoading } = useReadingHistory(currentUser?.id);
   const { books, loading: booksLoading } = useBooks();
+=======
+import { BookclubStats } from '../components/stats/BookclubStats';
+import { Skeleton } from '../components/ui/Skeleton';
+import { BookOpen, Users, Zap } from 'lucide-react';
+import { USERS } from '../utils/constants';
+
+export default function StatsPage() {
+  const currentUser = useUserStore((s) => s.currentUser);
+  const [statsTab, setStatsTab] = useState<'personali' | 'bookclub'>('bookclub');
+  const [viewUserId, setViewUserId] = useState(currentUser?.id ?? 'giulia');
+  const { entries, loading: historyLoading } = useReadingHistory(viewUserId);
+  const { books, loading: booksLoading } = useBooks(currentUser?.id);
+>>>>>>> master
 
   const loading = historyLoading || booksLoading;
 
@@ -33,9 +51,74 @@ export default function StatsPage() {
     return pagesPerDay > fastest.pagesPerDay ? { entry: e, pagesPerDay } : fastest;
   }, null as { entry: typeof entries[0]; pagesPerDay: number } | null);
 
+<<<<<<< HEAD
   if (loading) {
     return (
       <div className="space-y-6">
+=======
+  // Tab toggle (always shown at top)
+  const tabBar = (
+    <div className="flex items-center gap-2">
+      <button
+        onClick={() => setStatsTab('bookclub')}
+        className={`flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium transition-all ${
+          statsTab === 'bookclub'
+            ? 'bg-forest text-white shadow-sm'
+            : 'bg-foreground/5 text-foreground/60 hover:bg-foreground/10'
+        }`}
+      >
+        <Users size={14} />
+        Bookclub
+      </button>
+      <button
+        onClick={() => setStatsTab('personali')}
+        className={`flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium transition-all ${
+          statsTab === 'personali'
+            ? 'bg-forest text-white shadow-sm'
+            : 'bg-foreground/5 text-foreground/60 hover:bg-foreground/10'
+        }`}
+      >
+        <BookOpen size={14} />
+        Personali
+      </button>
+    </div>
+  );
+
+  if (statsTab === 'bookclub') {
+    return (
+      <div className="space-y-6">
+        {tabBar}
+        <BookclubStats />
+      </div>
+    );
+  }
+
+  if (loading) {
+    return (
+      <div className="space-y-6">
+        {tabBar}
+        <div className="flex items-center gap-2 flex-wrap">
+          {USERS.map((u) => (
+            <button
+              key={u.id}
+              onClick={() => setViewUserId(u.id)}
+              className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all ${
+                viewUserId === u.id
+                  ? 'bg-forest text-white shadow-sm'
+                  : 'bg-foreground/5 text-foreground/60 hover:bg-foreground/10'
+              }`}
+            >
+              <div
+                className="w-5 h-5 rounded-full flex items-center justify-center text-[9px] text-white font-bold"
+                style={{ backgroundColor: u.avatarColor }}
+              >
+                {u.name[0]}
+              </div>
+              <span className="hidden sm:inline">{u.name}</span>
+            </button>
+          ))}
+        </div>
+>>>>>>> master
         <Skeleton className="h-8 w-48" />
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
           {Array.from({ length: 4 }).map((_, i) => <Skeleton key={i} className="h-24" />)}
@@ -47,8 +130,34 @@ export default function StatsPage() {
 
   if (entries.length === 0) {
     return (
+<<<<<<< HEAD
       <div>
         <h2 className="font-display text-2xl font-bold text-foreground mb-6">Statistiche</h2>
+=======
+      <div className="space-y-6">
+        {tabBar}
+        <div className="flex items-center gap-2 flex-wrap">
+          {USERS.map((u) => (
+            <button
+              key={u.id}
+              onClick={() => setViewUserId(u.id)}
+              className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all ${
+                viewUserId === u.id
+                  ? 'bg-forest text-white shadow-sm'
+                  : 'bg-foreground/5 text-foreground/60 hover:bg-foreground/10'
+              }`}
+            >
+              <div
+                className="w-5 h-5 rounded-full flex items-center justify-center text-[9px] text-white font-bold"
+                style={{ backgroundColor: u.avatarColor }}
+              >
+                {u.name[0]}
+              </div>
+              <span className="hidden sm:inline">{u.name}</span>
+            </button>
+          ))}
+        </div>
+>>>>>>> master
         <div className="text-center py-16">
           <p className="text-4xl mb-4">📊</p>
           <p className="text-foreground/60 font-medium">Nessun dato disponibile</p>
@@ -60,7 +169,34 @@ export default function StatsPage() {
 
   return (
     <div className="space-y-6">
+<<<<<<< HEAD
       <h2 className="font-display text-2xl font-bold text-foreground">Statistiche</h2>
+=======
+      {tabBar}
+
+      {/* User picker for personal stats */}
+      <div className="flex items-center gap-2 flex-wrap">
+        {USERS.map((u) => (
+          <button
+            key={u.id}
+            onClick={() => setViewUserId(u.id)}
+            className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all ${
+              viewUserId === u.id
+                ? 'bg-forest text-white shadow-sm'
+                : 'bg-foreground/5 text-foreground/60 hover:bg-foreground/10'
+            }`}
+          >
+            <div
+              className="w-5 h-5 rounded-full flex items-center justify-center text-[9px] text-white font-bold"
+              style={{ backgroundColor: u.avatarColor }}
+            >
+              {u.name[0]}
+            </div>
+            <span className="hidden sm:inline">{u.name}</span>
+          </button>
+        ))}
+      </div>
+>>>>>>> master
 
       <StatsOverview entries={entries} />
 

@@ -56,6 +56,7 @@ export function Modal({ open, onClose, title, children }: ModalProps) {
       className="fixed inset-0 z-50 m-0 h-full w-full max-w-none max-h-none bg-transparent backdrop:bg-black/40 backdrop:backdrop-blur-sm"
       onClick={handleBackdropClick}
     >
+<<<<<<< HEAD
       <div className="flex min-h-full items-center justify-center p-4">
         <div
           ref={contentRef}
@@ -67,13 +68,30 @@ export function Modal({ open, onClose, title, children }: ModalProps) {
               <button
                 onClick={onClose}
                 className="p-1.5 rounded-lg hover:bg-foreground/5 transition-colors"
+=======
+      <div className="flex min-h-full items-center justify-center p-3 sm:p-5 overflow-y-auto">
+        <div
+          ref={contentRef}
+          className="w-full max-w-xl max-h-[calc(100dvh-1.5rem)] sm:max-h-[calc(100dvh-2.5rem)] overflow-y-auto overscroll-contain bg-surface rounded-3xl shadow-xl border border-foreground/5 animate-in fade-in zoom-in-95"
+        >
+          {title && (
+            <div className="sticky top-0 z-10 flex items-center justify-between gap-3 px-5 sm:px-6 pt-5 pb-3 bg-surface/95 backdrop-blur-md">
+              <h2 className="text-xl font-display font-semibold text-foreground">{title}</h2>
+              <button
+                onClick={onClose}
+                className="w-11 h-11 shrink-0 inline-flex items-center justify-center rounded-xl hover:bg-foreground/5 transition-colors"
+>>>>>>> master
                 aria-label="Chiudi"
               >
                 <X size={20} />
               </button>
             </div>
           )}
+<<<<<<< HEAD
           <div className="p-6">{children}</div>
+=======
+          <div className="px-5 sm:px-6 pb-6 pt-3">{children}</div>
+>>>>>>> master
         </div>
       </div>
     </dialog>

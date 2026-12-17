@@ -12,6 +12,11 @@ const BookEditPage = lazy(() => import('./pages/BookEditPage'));
 const WishlistPage = lazy(() => import('./pages/WishlistPage'));
 const HistoryPage = lazy(() => import('./pages/HistoryPage'));
 const StatsPage = lazy(() => import('./pages/StatsPage'));
+<<<<<<< HEAD
+=======
+const BookclubPage = lazy(() => import('./pages/BookclubPage'));
+const CatalogSettingsPage = lazy(() => import('./pages/CatalogSettingsPage'));
+>>>>>>> master
 
 function PageLoader() {
   return (
@@ -52,6 +57,11 @@ function App() {
             <Route path="/wishlist" element={<WishlistPage />} />
             <Route path="/history" element={<HistoryPage />} />
             <Route path="/stats" element={<StatsPage />} />
+<<<<<<< HEAD
+=======
+            <Route path="/bookclub" element={<BookclubPage />} />
+            <Route path="/catalogo" element={<CatalogSettingsPage />} />
+>>>>>>> master
           </Route>
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

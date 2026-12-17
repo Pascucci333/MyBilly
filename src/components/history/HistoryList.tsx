@@ -7,7 +7,11 @@ import { STATUS_LABELS } from '../../utils/constants';
 interface HistoryListProps {
   entries: ReadingEntry[];
   loading: boolean;
+<<<<<<< HEAD
   onEntryClick: (entry: ReadingEntry) => void;
+=======
+  onEntryClick?: (entry: ReadingEntry) => void;
+>>>>>>> master
 }
 
 export function HistoryList({ entries, loading, onEntryClick }: HistoryListProps) {
@@ -69,7 +73,11 @@ export function HistoryList({ entries, loading, onEntryClick }: HistoryListProps
       ) : (
         <div className="space-y-3">
           {filtered.map((entry) => (
+<<<<<<< HEAD
             <ReadingEntryCard key={entry.id} entry={entry} onClick={() => onEntryClick(entry)} />
+=======
+            <ReadingEntryCard key={entry.id} entry={entry} onClick={onEntryClick ? () => onEntryClick(entry) : undefined} />
+>>>>>>> master
           ))}
         </div>
       )}
