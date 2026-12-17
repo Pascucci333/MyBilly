@@ -20,7 +20,9 @@ function timestampToDateInput(ts?: Timestamp): string {
 
 function getUserAvgRating(ratings?: Record<string, number>): number | null {
   if (!ratings) return null;
-  const values = BOOKCLUB_RATING_CATEGORIES.map((c) => ratings[c.key]).filter((v): v is number => v != null && v > 0);
+  const values = BOOKCLUB_RATING_CATEGORIES
+    .map((c) => ratings[c.key])
+    .filter((v): v is number => v != null && v >= 0);
   if (values.length === 0) return null;
   return values.reduce((a, b) => a + b, 0) / values.length;
 }
@@ -31,53 +33,79 @@ function getBookAvgRating(memberVotes: BookclubMemberVote[]): number | null {
   return avgs.reduce((a, b) => a + b, 0) / avgs.length;
 }
 
-/** Compact inline half-star rating (0.5 – 5, increments of 0.5) */
-function RatingInput({ value, onChange }: { value: number; onChange: (v: number) => void }) {
-  const [hovered, setHovered] = useState<number>(0);
-  const display = hovered || value;
+/** Compact half-star control; undefined means "not rated" while 0 is an explicit score. */
+function RatingInput({ value, onChange }: { value?: number; onChange: (v: number) => void }) {
+  const [hovered, setHovered] = useState<number | null>(null);
+  const display = hovered ?? value ?? 0;
 
   return (
-    <div className="flex items-center gap-0.5 touch-manipulation" onMouseLeave={() => setHovered(0)}>
-      {[1, 2, 3, 4, 5].map((n) => {
-        const isFull = display >= n;
-        const isHalf = !isFull && display >= n - 0.5;
-        return (
-          <div key={n} className="relative w-8 h-11 cursor-pointer shrink-0">
-            {/* Left half → n − 0.5 */}
-            <button
-              type="button"
-              aria-label={`${n - 0.5} stelle`}
-              aria-pressed={value === n - 0.5}
-              className="absolute left-0 top-0 w-1/2 h-full z-10 rounded-l-md focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
-              onMouseEnter={() => setHovered(n - 0.5)}
-              onClick={() => onChange(n - 0.5)}
-            />
-            {/* Right half → n */}
-            <button
-              type="button"
-              aria-label={`${n} stelle`}
-              aria-pressed={value === n}
-              className="absolute right-0 top-0 w-1/2 h-full z-10 rounded-r-md focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
-              onMouseEnter={() => setHovered(n)}
-              onClick={() => onChange(n)}
-            />
-            <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-              {isFull ? (
-                <Star size={28} className="fill-gold text-gold" />
-              ) : isHalf ? (
-                <>
-                  <Star size={28} className="fill-none text-foreground/20" />
-                  <div className="absolute inset-y-0 left-0 overflow-hidden flex items-center" style={{ width: '50%' }}>
-                    <Star size={28} className="fill-gold text-gold max-w-none" />
-                  </div>
-                </>
-              ) : (
-                <Star size={28} className="fill-none text-foreground/20 transition-colors" />
-              )}
+    <div
+      className="flex flex-wrap items-center gap-2 touch-manipulation"
+      onMouseLeave={() => setHovered(null)}
+      role="group"
+      aria-label="Valutazione da 0 a 5 stelle"
+    >
+      <button
+        type="button"
+        aria-label="0 stelle"
+        aria-pressed={value === 0}
+        onMouseEnter={() => setHovered(0)}
+        onClick={() => onChange(0)}
+        className={`min-w-11 h-11 px-2.5 rounded-xl border text-sm font-bold tabular-nums transition-colors active:scale-95 ${
+          value === 0
+            ? 'border-forest/30 bg-forest text-white'
+            : 'border-foreground/10 bg-surface text-foreground/55 hover:border-forest/25 hover:text-forest'
+        }`}
+      >
+        0
+      </button>
+      <div className="flex items-center gap-0.5">
+        {[1, 2, 3, 4, 5].map((n) => {
+          const isFull = display >= n;
+          const isHalf = !isFull && display >= n - 0.5;
+          return (
+            <div key={n} className="relative w-8 h-11 cursor-pointer shrink-0">
+              <button
+                type="button"
+                aria-label={`${n - 0.5} stelle`}
+                aria-pressed={value === n - 0.5}
+                className="absolute left-0 top-0 w-1/2 h-full z-10 rounded-l-md focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                onMouseEnter={() => setHovered(n - 0.5)}
+                onFocus={() => setHovered(n - 0.5)}
+                onBlur={() => setHovered(null)}
+                onClick={() => onChange(n - 0.5)}
+              />
+              <button
+                type="button"
+                aria-label={`${n} stelle`}
+                aria-pressed={value === n}
+                className="absolute right-0 top-0 w-1/2 h-full z-10 rounded-r-md focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                onMouseEnter={() => setHovered(n)}
+                onFocus={() => setHovered(n)}
+                onBlur={() => setHovered(null)}
+                onClick={() => onChange(n)}
+              />
+              <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                {isFull ? (
+                  <Star size={28} className="fill-gold text-gold" />
+                ) : isHalf ? (
+                  <>
+                    <Star size={28} className="fill-none text-foreground/20" />
+                    <div className="absolute inset-y-0 left-0 overflow-hidden flex items-center" style={{ width: '50%' }}>
+                      <Star size={28} className="fill-gold text-gold max-w-none" />
+                    </div>
+                  </>
+                ) : (
+                  <Star size={28} className="fill-none text-foreground/20 transition-colors" />
+                )}
+              </div>
             </div>
-          </div>
-        );
-      })}
+          );
+        })}
+      </div>
+      <span className="min-w-14 text-sm font-bold text-foreground/60 tabular-nums text-right" aria-live="polite">
+        {value == null ? '— / 5' : `${value.toLocaleString('it-IT')} / 5`}
+      </span>
     </div>
   );
 }
@@ -668,7 +696,7 @@ export default function BookclubPage() {
                           <div key={cat.key} className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-3">
                             <span className="text-sm text-foreground/60 min-w-[110px]">{cat.label}</span>
                             <RatingInput
-                              value={ratings[cat.key] ?? 0}
+                              value={ratings[cat.key]}
                               onChange={(v) => handleRatingChange(selectedEntry.id, user.id, cat.key, v)}
                             />
                           </div>

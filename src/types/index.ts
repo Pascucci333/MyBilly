@@ -130,7 +130,7 @@ export type BookclubMemberStatus = 'in_lettura' | 'completato' | 'abbandonato' |
 export interface BookclubMemberVote {
   userId: string;
   status: BookclubMemberStatus;
-  ratings?: Record<string, number>; // chiave = categoria voto, valore = voto 1-5
+  ratings?: Record<string, number>; // chiave = categoria voto, valore = 0-5 in mezze stelle
   completedDate?: Timestamp;
 }
 

@@ -34,7 +34,7 @@ Ogni utente ha la propria wishlist con livello di priorità (alta/media/bassa). 
 - Sezione condivisa dove un sottoinsieme dei membri legge lo stesso libro insieme.
 - Ogni utente sceglie (es. "Scelto da Giulia"), poi si selezionano i **partecipanti** alla lettura (non è obbligatorio coinvolgere tutti); è disponibile anche **Seleziona tutti**. Solo i partecipanti hanno uno stato/voto da impostare.
 - Ciascun partecipante segna il proprio stato di lettura (Non iniziato / In lettura / Completato / Abbandonato); i partecipanti possono essere aggiunti o rimossi anche dopo la creazione dell'entry, dal dettaglio del libro.
-- Voti da 0,5 a 5 stelle per Genere, Trama, Personaggi, Ambientazione, Temi e messaggio e Scrittura. I Bookclub esistenti prima dell'introduzione della categoria Scrittura vengono migrati automaticamente con valore predefinito di 3 stelle.
+- Voti da 0 a 5 stelle, a passi di 0,5, per Genere, Trama, Personaggi, Ambientazione, Temi e messaggio e Scrittura. Il valore 0 può essere assegnato esplicitamente ai partecipanti che non hanno completato il libro ed entra correttamente nelle statistiche. I Bookclub esistenti prima dell'introduzione della categoria Scrittura vengono migrati automaticamente con valore predefinito di 3 stelle.
 - Date inizio/fine opzionali a livello di club.
 - Aggiornamenti **ottimistici**: il cambio stato è istantaneo nell'UI, la persistenza avviene in background.
 
