@@ -1,5 +1,5 @@
 import { NavLink } from 'react-router-dom';
-import { BookOpen, Heart, History, BarChart3, Users, Settings } from 'lucide-react';
+import { BookOpen, Heart, History, BarChart3, Users, Settings, Smartphone } from 'lucide-react';
 import { useUserStore } from '../../stores/userStore';
 
 const links = [
@@ -36,6 +36,13 @@ export function Sidebar() {
             {label}
           </NavLink>
         ))}
+        <a
+          href="/downloads/ios/"
+          className="mt-3 flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-semibold text-forest bg-gold/10 border border-gold/20 transition-all duration-200 hover:bg-gold/15 hover:-translate-y-0.5"
+        >
+          <Smartphone size={18} />
+          App iOS
+        </a>
       </nav>
     </aside>
   );

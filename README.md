@@ -54,7 +54,7 @@ Ogni utente ha la propria wishlist con livello di priorità (alta/media/bassa). 
 - **Selettore utente** all'avvio, scelta salvata in localStorage.
 - Palette artigianale (`forest`, `gold`, `surface`, `foreground`) — niente aesthetic AI generico.
 - Componenti chiave riutilizzabili: `SearchableDropdown` (con campo ricerca interno), `FilterBar` (pannello filtri espandibile), `Pagination` (compatta con ellissi).
-- Tipografia editoriale e ad alta leggibilità (`Lora` + `Nunito Sans`), testi e controlli touch più ampi, micro-animazioni rispettose di `prefers-reduced-motion`.
+- Tipografia di sistema Apple (`SF Pro`/San Francisco su Apple, fallback di sistema altrove), testi e controlli touch più ampi, micro-animazioni rispettose di `prefers-reduced-motion`.
 - **App nativa iOS con Capacitor**: progetto Xcode in `ios/App/`, asset incorporati, icona/splash personalizzati, scanner ISBN con permesso fotocamera e installazione sul dispositivo da Xcode.
 
 ### 🗂 Gestione catalogo (solo Alessio)

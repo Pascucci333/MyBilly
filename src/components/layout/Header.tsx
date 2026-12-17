@@ -1,6 +1,6 @@
 import { useUserStore } from '../../stores/userStore';
 import { useUiStore } from '../../stores/uiStore';
-import { Moon, Sun, UserCircle } from 'lucide-react';
+import { Moon, Sun, UserCircle, Smartphone } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 
 export function Header() {
@@ -18,6 +18,16 @@ export function Header() {
       <h1 className="font-display text-xl font-bold text-forest tracking-tight">MyBilly</h1>
 
       <div className="flex items-center gap-2">
+        <a
+          href="/downloads/ios/"
+          className="inline-flex min-h-10 items-center gap-1.5 px-2.5 sm:px-3 rounded-xl bg-gold/10 text-gold-dark hover:bg-gold/20 transition-colors"
+          aria-label="Scarica l'app MyBilly per iOS"
+          title="Scarica l'app per iOS"
+        >
+          <Smartphone size={17} />
+          <span className="hidden sm:inline text-sm font-semibold">App iOS</span>
+        </a>
+
         <button
           onClick={toggleTheme}
           className="p-2 rounded-xl hover:bg-foreground/5 transition-colors"
