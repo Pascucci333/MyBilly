@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#2D4A3E" />
+    <meta name="description" content="Scarica MyBilly per iOS e leggi la guida Sideloadly." />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+    <title>MyBilly per iOS — Download</title>
+    <style>
+      :root { color-scheme: light; font-family: "Nunito Sans", sans-serif; background: #faf7f2; color: #1a1a1a; }
+      * { box-sizing: border-box; }
+      body { min-height: 100vh; margin: 0; display: grid; place-items: center; padding: 24px; background: radial-gradient(circle at top left, rgba(196,149,106,.18), transparent 34rem), #faf7f2; }
+      main { width: min(100%, 780px); animation: enter .45s ease-out both; }
+      .eyebrow { margin: 0 0 12px; color: #9b7350; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; font-size: .78rem; }
+      h1 { margin: 0; max-width: 680px; color: #2d4a3e; font: 700 clamp(2.3rem, 8vw, 4.8rem)/1.02 "Lora", serif; }
+      .intro { max-width: 640px; margin: 20px 0 30px; font-size: 1.08rem; line-height: 1.7; color: rgba(26,26,26,.66); }
+      .panel { position: relative; overflow: hidden; padding: clamp(24px, 5vw, 44px); border: 1px solid rgba(45,74,62,.12); border-radius: 28px; background: rgba(255,255,255,.88); box-shadow: 0 24px 70px rgba(45,74,62,.12); }
+      .panel::after { content: "B"; position: absolute; right: -24px; top: -54px; color: rgba(196,149,106,.09); font: 700 15rem/1 "Lora", serif; pointer-events: none; }
+      .actions { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+      .button { min-height: 54px; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 14px 18px; border-radius: 16px; text-decoration: none; font-weight: 700; transition: transform .18s ease, box-shadow .18s ease; }
+      .button:hover { transform: translateY(-2px); box-shadow: 0 12px 24px rgba(45,74,62,.16); }
+      .primary { background: #2d4a3e; color: #fff; }
+      .secondary { border: 1px solid rgba(45,74,62,.18); background: #fff; color: #2d4a3e; }
+      .notice { position: relative; z-index: 1; margin-top: 22px; padding: 15px 17px; border-radius: 16px; background: rgba(196,149,106,.12); color: rgba(26,26,26,.68); font-size: .92rem; line-height: 1.55; }
+      .back { display: inline-block; margin-top: 20px; color: #2d4a3e; font-weight: 700; text-decoration: none; }
+      @media (max-width: 580px) { .actions { grid-template-columns: 1fr; } body { padding: 18px; } }
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+      @keyframes enter { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="eyebrow">Applicazione iOS nativa</p>
+      <h1>MyBilly, direttamente sul tuo iPhone.</h1>
+      <p class="intro">Scarica il pacchetto IPA da usare con Sideloadly su Windows e segui la guida passo passo per firmarlo con il tuo Apple ID gratuito.</p>
+      <section class="panel" aria-label="Download MyBilly per iOS">
+        <div class="actions">
+          <a class="button primary" href="/downloads/ios/MyBilly.ipa" download="MyBilly.ipa">Scarica MyBilly.ipa</a>
+          <a class="button secondary" href="/downloads/ios/guida-sideloadly.html" download="Guida-Sideloadly-MyBilly.html">Scarica la guida Sideloadly</a>
+        </div>
+        <div class="notice">L'IPA è un pacchetto non firmato. Sideloadly applicherà la firma personale del tuo Apple ID. Con un account gratuito la firma va rinnovata circa ogni 7 giorni.</div>
+      </section>
+      <a class="back" href="/">← Torna a MyBilly</a>
+    </main>
+  </body>
+</html>
