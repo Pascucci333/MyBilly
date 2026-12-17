@@ -33,38 +33,40 @@ function getBookAvgRating(memberVotes: BookclubMemberVote[]): number | null {
   return avgs.reduce((a, b) => a + b, 0) / avgs.length;
 }
 
-/** Compact half-star control; undefined means "not rated" while 0 is an explicit score. */
+/** Compact half-star control; 0 is the persisted "not rated" sentinel. */
 function RatingInput({ value, onChange }: { value?: number; onChange: (v: number) => void }) {
   const [hovered, setHovered] = useState<number | null>(null);
   const display = hovered ?? value ?? 0;
+  const isUnrated = value == null || value === 0;
 
   return (
     <div
-      className="flex flex-wrap items-center gap-2 touch-manipulation"
+      className="grid grid-cols-[2.75rem_minmax(0,1fr)_5.5rem] items-center gap-1.5 w-full sm:w-[19.25rem] touch-manipulation"
       onMouseLeave={() => setHovered(null)}
       role="group"
       aria-label="Valutazione da 0 a 5 stelle"
     >
       <button
         type="button"
-        aria-label="0 stelle"
-        aria-pressed={value === 0}
+        aria-label="Nessun voto"
+        title="Nessun voto"
+        aria-pressed={isUnrated}
         onMouseEnter={() => setHovered(0)}
         onClick={() => onChange(0)}
-        className={`min-w-11 h-11 px-2.5 rounded-xl border text-sm font-bold tabular-nums transition-colors active:scale-95 ${
-          value === 0
+        className={`w-11 h-11 rounded-xl border text-xl font-medium leading-none transition-colors active:scale-95 ${
+          isUnrated
             ? 'border-forest/30 bg-forest text-white'
             : 'border-foreground/10 bg-surface text-foreground/55 hover:border-forest/25 hover:text-forest'
         }`}
       >
-        0
+        ×
       </button>
-      <div className="flex items-center gap-0.5">
+      <div className="grid grid-cols-5 items-center gap-0.5 min-w-0">
         {[1, 2, 3, 4, 5].map((n) => {
           const isFull = display >= n;
           const isHalf = !isFull && display >= n - 0.5;
           return (
-            <div key={n} className="relative w-8 h-11 cursor-pointer shrink-0">
+            <div key={n} className="relative h-11 cursor-pointer min-w-0">
               <button
                 type="button"
                 aria-label={`${n - 0.5} stelle`}
@@ -103,8 +105,8 @@ function RatingInput({ value, onChange }: { value?: number; onChange: (v: number
           );
         })}
       </div>
-      <span className="min-w-14 text-sm font-bold text-foreground/60 tabular-nums text-right" aria-live="polite">
-        {value == null || value === 0 ? 'Nessun voto' : `${value.toLocaleString('it-IT')} / 5`}
+      <span className="w-[5.5rem] text-sm font-bold text-foreground/60 tabular-nums text-right whitespace-nowrap" aria-live="polite">
+        {isUnrated ? 'Nessun voto' : `${value!.toLocaleString('it-IT')} / 5`}
       </span>
     </div>
   );
