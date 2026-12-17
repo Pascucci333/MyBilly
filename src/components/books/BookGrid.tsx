@@ -1,25 +1,12 @@
-<<<<<<< HEAD
-import type { Book } from '../../types';
-import { BookCard } from './BookCard';
-=======
 import type { Book, ViewMode } from '../../types';
 import { BookCard } from './BookCard';
 import { BookListItem } from './BookListItem';
->>>>>>> master
 import { BookCardSkeleton } from '../ui/Skeleton';
 
 interface BookGridProps {
   books: Book[];
   loading?: boolean;
   onBookClick: (book: Book) => void;
-<<<<<<< HEAD
-}
-
-export function BookGrid({ books, loading, onBookClick }: BookGridProps) {
-  if (loading) {
-    return (
-      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
-=======
   viewMode?: ViewMode;
 }
 
@@ -30,7 +17,6 @@ export function BookGrid({ books, loading, onBookClick, viewMode = 'list' }: Boo
         ? "grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4"
         : "flex flex-col gap-2"
       }>
->>>>>>> master
         {Array.from({ length: 8 }).map((_, i) => (
           <BookCardSkeleton key={i} />
         ))}
@@ -48,8 +34,6 @@ export function BookGrid({ books, loading, onBookClick, viewMode = 'list' }: Boo
     );
   }
 
-<<<<<<< HEAD
-=======
   if (viewMode === 'list') {
     return (
       <div className="flex flex-col gap-2">
@@ -60,7 +44,6 @@ export function BookGrid({ books, loading, onBookClick, viewMode = 'list' }: Boo
     );
   }
 
->>>>>>> master
   return (
     <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
       {books.map((book) => (

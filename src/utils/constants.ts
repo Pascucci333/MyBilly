@@ -3,10 +3,6 @@ import type { UserProfile } from '../types';
 export const USERS: UserProfile[] = [
   { id: 'giulia', name: 'Giulia', avatarColor: '#C4956A' },
   { id: 'alessio', name: 'Alessio', avatarColor: '#2D4A3E' },
-<<<<<<< HEAD
-];
-
-=======
   { id: 'damiano', name: 'Damiano', avatarColor: '#5B4A8A' },
   { id: 'gabriele', name: 'Gabriele', avatarColor: '#3B7A9E' },
   { id: 'alessandra', name: 'Alessandra', avatarColor: '#A0526B' },
@@ -24,7 +20,6 @@ export const BOOKCLUB_RATING_CATEGORIES = [
   { key: 'scrittura', label: 'Scrittura' },
 ] as const;
 
->>>>>>> master
 export const LANGUAGES = [
   { code: 'it', label: 'Italiano' },
   { code: 'en', label: 'Inglese' },
@@ -70,8 +65,6 @@ export const LANGUAGE_FLAGS: Record<string, string> = {
   pt: '🇵🇹',
   other: '🌐',
 };
-<<<<<<< HEAD
-=======
 
 export const SERIES_STATUS_OPTIONS = [
   { value: 'in_corso', label: 'In corso' },
@@ -93,4 +86,3 @@ export const SERIES_STATUS_COLORS: Record<string, string> = {
   concluso_non_acquistato: 'bg-foreground/10 text-foreground/60',
   volume_singolo: 'bg-foreground/10 text-foreground/60',
 };
->>>>>>> master

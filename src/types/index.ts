@@ -6,8 +6,6 @@ export interface UserProfile {
   avatarColor: string;
 }
 
-<<<<<<< HEAD
-=======
 /** Volume di una serie di fumetti */
 export interface ComicVolume {
   volumeNumber: number;
@@ -19,7 +17,6 @@ export interface ComicVolume {
   publishDate?: string;
 }
 
->>>>>>> master
 export interface Book {
   id: string;
   title: string;
@@ -36,8 +33,6 @@ export interface Book {
   addedBy: string;
   addedAt: Timestamp;
   updatedAt: Timestamp;
-<<<<<<< HEAD
-=======
   
   // Campi per gestire serie di fumetti (manga, comics, manhwa, ecc.)
   type?: 'book' | 'comic';           // default: 'book'
@@ -46,7 +41,6 @@ export interface Book {
   volumes?: ComicVolume[];            // array volumi posseduti (solo per serie aggregate)
   totalVolumes?: number;              // numero totale volumi nella serie (se noto)
   seriesStatus?: 'in_corso' | 'concluso' | 'concluso_non_acquistato' | 'volume_singolo'; // visibile solo nel dettaglio
->>>>>>> master
 }
 
 export interface WishlistBook extends Book {
@@ -54,15 +48,12 @@ export interface WishlistBook extends Book {
   notes?: string;
 }
 
-<<<<<<< HEAD
-=======
 /** Voce del catalogo generi/editori, gestibile da Alessio */
 export interface CatalogItem {
   id: string;
   name: string;
 }
 
->>>>>>> master
 export interface ReadingEntry {
   id: string;
   bookId: string;
@@ -74,11 +65,8 @@ export interface ReadingEntry {
   endDate?: Timestamp;
   pagesRead?: number;
   totalPages?: number;
-<<<<<<< HEAD
-=======
   volumesRead?: number;       // per fumetti: numero di volumi letti
   totalVolumes?: number;      // per fumetti: volumi totali nella serie
->>>>>>> master
   minutesRead?: number;
   rating?: number;
   notes?: string;
@@ -134,8 +122,6 @@ export type ReadingStatus = 'da_leggere' | 'in_lettura' | 'completato' | 'abband
 export type Priority = 'alta' | 'media' | 'bassa';
 export type ViewMode = 'grid' | 'list';
 export type SortOption = 'addedAt' | 'title' | 'author';
-<<<<<<< HEAD
-=======
 
 /** Stato lettura di un singolo membro per un libro del Bookclub */
 export type BookclubMemberStatus = 'in_lettura' | 'completato' | 'abbandonato' | 'non_iniziato';
@@ -163,4 +149,3 @@ export interface BookclubEntry {
   addedAt: Timestamp;
   updatedAt: Timestamp;
 }
->>>>>>> master

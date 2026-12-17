@@ -22,11 +22,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
-<<<<<<< HEAD
-=======
 
 # Generated native release artifacts
 artifacts/
 public/downloads/ios/MyBilly.ipa
 ipa-validation-*.zip
->>>>>>> master

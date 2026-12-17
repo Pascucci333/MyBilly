@@ -1,8 +1,4 @@
-<<<<<<< HEAD
-import { useState } from 'react';
-=======
 import { useState, useMemo } from 'react';
->>>>>>> master
 import { useReadingHistory } from '../hooks/useReadingHistory';
 import { useBooks } from '../hooks/useBooks';
 import { useUserStore } from '../stores/userStore';
@@ -10,23 +6,12 @@ import { HistoryList } from '../components/history/HistoryList';
 import { ReadingEntryForm } from '../components/history/ReadingEntryForm';
 import { Modal } from '../components/ui/Modal';
 import { Button } from '../components/ui/Button';
-<<<<<<< HEAD
-=======
 import { FilterBar } from '../components/ui/FilterBar';
 import { Pagination } from '../components/ui/Pagination';
->>>>>>> master
 import { toast } from '../components/ui/Toast';
 import type { ReadingEntry } from '../types';
 import { Plus, Trash2 } from 'lucide-react';
 import { Badge } from '../components/ui/Badge';
-<<<<<<< HEAD
-import { STATUS_LABELS, STATUS_COLORS } from '../utils/constants';
-
-export default function HistoryPage() {
-  const currentUser = useUserStore((s) => s.currentUser);
-  const { entries, loading, addEntry, updateEntry, deleteEntry } = useReadingHistory(currentUser?.id);
-  const { books } = useBooks();
-=======
 import { STATUS_LABELS, STATUS_COLORS, USERS } from '../utils/constants';
 import { GENRE_NORMALIZATION, PUBLISHER_NORMALIZATION, GENRES, PUBLISHERS } from '../utils/genrePublisherData';
 import { usePagination } from '../hooks/usePagination';
@@ -50,13 +35,10 @@ export default function HistoryPage() {
   const [viewUserId, setViewUserId] = useState(currentUser?.id ?? 'giulia');
   const { entries, loading, addEntry, updateEntry, deleteEntry } = useReadingHistory(viewUserId);
   const { books } = useBooks(currentUser?.id);
->>>>>>> master
   const [showAdd, setShowAdd] = useState(false);
   const [editEntry, setEditEntry] = useState<ReadingEntry | null>(null);
   const [deleteConfirm, setDeleteConfirm] = useState<string | null>(null);
 
-<<<<<<< HEAD
-=======
   // Filters
   const [filterType, setFilterType] = useState('');
   const [filterGenre, setFilterGenre] = useState('');
@@ -158,7 +140,6 @@ export default function HistoryPage() {
     resetDeps: [filterType, filterGenre, filterPublisher, filterDateFrom, filterDateTo, viewUserId],
   });
 
->>>>>>> master
   const handleAdd = async (data: Omit<ReadingEntry, 'id' | 'updatedAt'>) => {
     await addEntry(data);
     toast('Lettura aggiunta!');
@@ -184,19 +165,6 @@ export default function HistoryPage() {
 
   return (
     <div>
-<<<<<<< HEAD
-      <div className="flex items-center justify-between mb-6">
-        <h2 className="font-display text-2xl font-bold text-foreground">Cronologia letture</h2>
-        <Button onClick={() => setShowAdd(true)} size="sm">
-          <Plus size={16} /> Nuova lettura
-        </Button>
-      </div>
-
-      <HistoryList entries={entries} loading={loading} onEntryClick={handleEntryClick} />
-
-      <Modal open={showAdd} onClose={() => setShowAdd(false)} title="Nuova lettura">
-        <ReadingEntryForm books={books} onSubmit={handleAdd} onCancel={() => setShowAdd(false)} />
-=======
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6">
         <div className="flex items-center gap-2 flex-wrap">
           {USERS.map((u) => (
@@ -298,7 +266,6 @@ export default function HistoryPage() {
 
       <Modal open={showAdd} onClose={() => setShowAdd(false)} title="Nuova lettura">
         <ReadingEntryForm books={availableBooks} onSubmit={handleAdd} onCancel={() => setShowAdd(false)} />
->>>>>>> master
       </Modal>
 
       <Modal open={!!editEntry} onClose={() => setEditEntry(null)} title="Modifica lettura">

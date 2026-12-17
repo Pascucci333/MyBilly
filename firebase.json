@@ -17,8 +17,6 @@
         "source": "**",
         "destination": "/index.html"
       }
-<<<<<<< HEAD
-=======
     ],
     "headers": [
       {
@@ -47,7 +45,6 @@
           }
         ]
       }
->>>>>>> master
     ]
   }
 }

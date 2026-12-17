@@ -2,19 +2,6 @@ import { useState, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useBooks } from '../hooks/useBooks';
 import { useUiStore } from '../stores/uiStore';
-<<<<<<< HEAD
-import { BookGrid } from '../components/books/BookGrid';
-import { BookDetail } from '../components/books/BookDetail';
-import { Modal } from '../components/ui/Modal';
-import { Button } from '../components/ui/Button';
-import { toast } from '../components/ui/Toast';
-import type { Book } from '../types';
-import { Plus, Search } from 'lucide-react';
-
-export default function LibraryPage() {
-  const { books, loading, deleteBook } = useBooks();
-  const { sortOption, setSortOption } = useUiStore();
-=======
 import { useUserStore } from '../stores/userStore';
 import { BookGrid } from '../components/books/BookGrid';
 import { BookDetail } from '../components/books/BookDetail';
@@ -47,13 +34,10 @@ export default function LibraryPage() {
   const currentUser = useUserStore((s) => s.currentUser);
   const { books, loading, deleteBook } = useBooks(currentUser?.id);
   const { sortOption, setSortOption, viewMode, setViewMode } = useUiStore();
->>>>>>> master
   const navigate = useNavigate();
   const [selectedBook, setSelectedBook] = useState<Book | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
-<<<<<<< HEAD
-=======
   const [filterType, setFilterType] = useState('');
   const [filterGenre, setFilterGenre] = useState('');
   const [filterPublisher, setFilterPublisher] = useState('');
@@ -87,7 +71,6 @@ export default function LibraryPage() {
       .slice(0, 30)
       .map(([p, count]) => ({ value: p, label: p, count }));
   }, [books]);
->>>>>>> master
 
   const filteredBooks = useMemo(() => {
     let result = books;
@@ -102,8 +85,6 @@ export default function LibraryPage() {
       );
     }
 
-<<<<<<< HEAD
-=======
     if (filterType) {
       result = result.filter((b) => (b.type ?? 'book') === filterType);
     }
@@ -116,7 +97,6 @@ export default function LibraryPage() {
       result = result.filter((b) => b.publisher && normalizePublisherName(b.publisher) === filterPublisher);
     }
 
->>>>>>> master
     result = [...result].sort((a, b) => {
       switch (sortOption) {
         case 'title':
@@ -130,11 +110,7 @@ export default function LibraryPage() {
     });
 
     return result;
-<<<<<<< HEAD
-  }, [books, searchQuery, sortOption]);
-=======
   }, [books, searchQuery, sortOption, filterType, filterGenre, filterPublisher]);
->>>>>>> master
 
   const handleDelete = async () => {
     if (!selectedBook) return;
@@ -144,14 +120,11 @@ export default function LibraryPage() {
     setShowDeleteConfirm(false);
   };
 
-<<<<<<< HEAD
-=======
   const pagination = usePagination(filteredBooks, {
     pageSize: 24,
     resetDeps: [searchQuery, filterType, filterGenre, filterPublisher, sortOption, viewMode],
   });
 
->>>>>>> master
   return (
     <div>
       <div className="flex items-center justify-between mb-6">
@@ -174,8 +147,6 @@ export default function LibraryPage() {
           />
         </div>
         <div className="flex gap-2">
-<<<<<<< HEAD
-=======
           <div className="flex rounded-xl border border-foreground/10 overflow-hidden">
             <button
               onClick={() => setViewMode('list')}
@@ -200,7 +171,6 @@ export default function LibraryPage() {
               <LayoutGrid size={16} />
             </button>
           </div>
->>>>>>> master
           <select
             value={sortOption}
             onChange={(e) => setSortOption(e.target.value as typeof sortOption)}
@@ -214,12 +184,6 @@ export default function LibraryPage() {
         </div>
       </div>
 
-<<<<<<< HEAD
-      <BookGrid books={filteredBooks} loading={loading} onBookClick={setSelectedBook} />
-
-      <Modal open={!!selectedBook} onClose={() => setSelectedBook(null)}>
-        {selectedBook && (
-=======
       <div className="mb-6">
         <FilterBar
           filters={[
@@ -282,7 +246,6 @@ export default function LibraryPage() {
       {/* Modale dettaglio libro (per libri singoli) */}
       <Modal open={!!selectedBook && !isSeries} onClose={() => setSelectedBook(null)}>
         {selectedBook && !isSeries && (
->>>>>>> master
           <BookDetail
             book={selectedBook}
             onEdit={() => {

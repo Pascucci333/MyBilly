@@ -1,22 +1,10 @@
-<<<<<<< HEAD
-=======
 import { useState } from 'react';
->>>>>>> master
 import { useReadingHistory } from '../hooks/useReadingHistory';
 import { useBooks } from '../hooks/useBooks';
 import { useUserStore } from '../stores/userStore';
 import { StatsOverview } from '../components/stats/StatsOverview';
 import { MonthlyChart } from '../components/stats/MonthlyChart';
 import { DistributionChart } from '../components/stats/DistributionChart';
-<<<<<<< HEAD
-import { Skeleton } from '../components/ui/Skeleton';
-import { BookOpen, Zap } from 'lucide-react';
-
-export default function StatsPage() {
-  const currentUser = useUserStore((s) => s.currentUser);
-  const { entries, loading: historyLoading } = useReadingHistory(currentUser?.id);
-  const { books, loading: booksLoading } = useBooks();
-=======
 import { BookclubStats } from '../components/stats/BookclubStats';
 import { Skeleton } from '../components/ui/Skeleton';
 import { BookOpen, Users, Zap } from 'lucide-react';
@@ -28,7 +16,6 @@ export default function StatsPage() {
   const [viewUserId, setViewUserId] = useState(currentUser?.id ?? 'giulia');
   const { entries, loading: historyLoading } = useReadingHistory(viewUserId);
   const { books, loading: booksLoading } = useBooks(currentUser?.id);
->>>>>>> master
 
   const loading = historyLoading || booksLoading;
 
@@ -51,11 +38,6 @@ export default function StatsPage() {
     return pagesPerDay > fastest.pagesPerDay ? { entry: e, pagesPerDay } : fastest;
   }, null as { entry: typeof entries[0]; pagesPerDay: number } | null);
 
-<<<<<<< HEAD
-  if (loading) {
-    return (
-      <div className="space-y-6">
-=======
   // Tab toggle (always shown at top)
   const tabBar = (
     <div className="flex items-center gap-2">
@@ -118,7 +100,6 @@ export default function StatsPage() {
             </button>
           ))}
         </div>
->>>>>>> master
         <Skeleton className="h-8 w-48" />
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
           {Array.from({ length: 4 }).map((_, i) => <Skeleton key={i} className="h-24" />)}
@@ -130,10 +111,6 @@ export default function StatsPage() {
 
   if (entries.length === 0) {
     return (
-<<<<<<< HEAD
-      <div>
-        <h2 className="font-display text-2xl font-bold text-foreground mb-6">Statistiche</h2>
-=======
       <div className="space-y-6">
         {tabBar}
         <div className="flex items-center gap-2 flex-wrap">
@@ -157,7 +134,6 @@ export default function StatsPage() {
             </button>
           ))}
         </div>
->>>>>>> master
         <div className="text-center py-16">
           <p className="text-4xl mb-4">📊</p>
           <p className="text-foreground/60 font-medium">Nessun dato disponibile</p>
@@ -169,9 +145,6 @@ export default function StatsPage() {
 
   return (
     <div className="space-y-6">
-<<<<<<< HEAD
-      <h2 className="font-display text-2xl font-bold text-foreground">Statistiche</h2>
-=======
       {tabBar}
 
       {/* User picker for personal stats */}
@@ -196,7 +169,6 @@ export default function StatsPage() {
           </button>
         ))}
       </div>
->>>>>>> master
 
       <StatsOverview entries={entries} />
 

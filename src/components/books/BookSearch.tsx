@@ -1,11 +1,4 @@
 import { useState, useRef, useEffect } from 'react';
-<<<<<<< HEAD
-import { Search, X, BookOpen, Globe } from 'lucide-react';
-import { useOpenLibrary } from '../../hooks/useOpenLibrary';
-import type { BookSearchResult, BookSource, SearchFilters } from '../../types';
-import { LANGUAGES } from '../../utils/constants';
-
-=======
 import { Search, X, BookOpen, Globe, Camera } from 'lucide-react';
 import { useOpenLibrary } from '../../hooks/useOpenLibrary';
 import { searchOpenLibrary } from '../../services/openLibraryApi';
@@ -30,7 +23,6 @@ async function enrichMissingPageCount(result: BookSearchResult): Promise<BookSea
   }
 }
 
->>>>>>> master
 interface BookSearchProps {
   onSelect: (result: BookSearchResult) => void;
 }
@@ -38,13 +30,9 @@ interface BookSearchProps {
 const inputBase = 'w-full px-3 py-2 rounded-lg border border-foreground/10 bg-surface text-foreground text-xs placeholder:text-foreground/35 focus:outline-none focus:ring-2 focus:ring-forest/20 transition-all';
 
 export function BookSearch({ onSelect }: BookSearchProps) {
-<<<<<<< HEAD
-  const [source, setSource]       = useState<BookSource>('openlibrary');
-=======
   const [source, setSource]       = useState<BookSource>('googlebooks');
   const [showScanner, setShowScanner] = useState(false);
   const isMobile = typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches;
->>>>>>> master
   const [isbnMode, setIsbnMode]   = useState(false);
   const [isbn, setIsbn]           = useState('');
   const [title, setTitle]         = useState('');
@@ -104,19 +92,11 @@ export function BookSearch({ onSelect }: BookSearchProps) {
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
-<<<<<<< HEAD
-  const handleSelect = (result: BookSearchResult) => {
-    onSelect(result);
-    setIsbn(''); setTitle(''); setAuthor(''); setPublisher(''); setLanguage('');
-    clearResults();
-    setShowDropdown(false);
-=======
   const handleSelect = async (result: BookSearchResult) => {
     setIsbn(''); setTitle(''); setAuthor(''); setPublisher(''); setLanguage('');
     clearResults();
     setShowDropdown(false);
     onSelect(await enrichMissingPageCount(result));
->>>>>>> master
   };
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
@@ -192,35 +172,6 @@ export function BookSearch({ onSelect }: BookSearchProps) {
 
       {isbnMode ? (
         /* ── ISBN mode ── */
-<<<<<<< HEAD
-        <div className="relative">
-          <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-foreground/40 pointer-events-none" />
-          <input
-            ref={primaryInputRef}
-            type="text"
-            value={isbn}
-            onChange={(e) => setIsbn(e.target.value)}
-            onKeyDown={handleKeyDown}
-            onFocus={() => results.length > 0 && setShowDropdown(true)}
-            placeholder="Inserisci ISBN..."
-            className="w-full pl-10 pr-10 py-2.5 rounded-xl border border-foreground/10 bg-surface text-foreground placeholder:text-foreground/40 focus:outline-none focus:ring-2 focus:ring-forest/30 transition-all"
-            aria-label="Cerca libro per ISBN"
-            aria-autocomplete="list"
-            aria-expanded={showDropdown}
-          />
-          {isbn && (
-            <button type="button" onClick={() => { setIsbn(''); clearResults(); }}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-foreground/40 hover:text-foreground/60"
-              aria-label="Cancella ISBN">
-              <X size={16} />
-            </button>
-          )}
-          {loading && (
-            <div className="absolute right-10 top-1/2 -translate-y-1/2">
-              <div className="w-4 h-4 border-2 border-forest/30 border-t-forest rounded-full animate-spin" />
-            </div>
-          )}
-=======
         <div className="flex gap-2">
           <div className="relative flex-1">
             <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-foreground/40 pointer-events-none" />
@@ -260,7 +211,6 @@ export function BookSearch({ onSelect }: BookSearchProps) {
               <Camera size={18} />
             </button>
           )}
->>>>>>> master
         </div>
       ) : (
         /* ── Titolo + filtri cumulativi ── */
@@ -385,8 +335,6 @@ export function BookSearch({ onSelect }: BookSearchProps) {
           ))}
         </ul>
       )}
-<<<<<<< HEAD
-=======
 
       {/* Scanner ISBN (solo mobile, aperto da pulsante fotocamera in modalità ISBN) */}
       {showScanner && (
@@ -395,7 +343,6 @@ export function BookSearch({ onSelect }: BookSearchProps) {
           onClose={() => setShowScanner(false)}
         />
       )}
->>>>>>> master
     </div>
   );
 }

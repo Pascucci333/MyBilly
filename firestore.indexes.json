@@ -1,7 +1,4 @@
 {
-<<<<<<< HEAD
-  "indexes": [],
-=======
   "indexes": [
     {
       "collectionGroup": "library",
@@ -12,6 +9,5 @@
       ]
     }
   ],
->>>>>>> master
   "fieldOverrides": []
 }

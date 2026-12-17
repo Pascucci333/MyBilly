@@ -1,12 +1,4 @@
 import { useState, useEffect } from 'react';
-<<<<<<< HEAD
-import { BookSearch } from './BookSearch';
-import { Input } from '../ui/Input';
-import { Button } from '../ui/Button';
-import { Dropdown } from '../ui/Dropdown';
-import type { BookSearchResult, Book } from '../../types';
-import { LANGUAGES } from '../../utils/constants';
-=======
 import { BookOpen, Layers } from 'lucide-react';
 import { BookSearch } from './BookSearch';
 import { ComicVolumeEditor } from './ComicVolumeEditor';
@@ -18,7 +10,6 @@ import type { BookSearchResult, Book, ComicVolume } from '../../types';
 import { LANGUAGES, SERIES_STATUS_OPTIONS } from '../../utils/constants';
 import { GENRE_NORMALIZATION, PUBLISHER_NORMALIZATION } from '../../utils/genrePublisherData';
 import { useCatalog } from '../../hooks/useCatalog';
->>>>>>> master
 
 interface BookFormProps {
   initialData?: Partial<Book>;
@@ -28,13 +19,10 @@ interface BookFormProps {
 }
 
 export function BookForm({ initialData, onSubmit, onCancel, submitLabel = 'Salva' }: BookFormProps) {
-<<<<<<< HEAD
-=======
   // Tipo: libro o fumetto
   const [itemType, setItemType] = useState<'book' | 'comic'>(initialData?.type ?? 'book');
 
   // Campi comuni
->>>>>>> master
   const [title, setTitle] = useState(initialData?.title ?? '');
   const [authors, setAuthors] = useState(initialData?.authors?.join(', ') ?? '');
   const [publisher, setPublisher] = useState(initialData?.publisher ?? '');
@@ -46,10 +34,6 @@ export function BookForm({ initialData, onSubmit, onCancel, submitLabel = 'Salva
   const [openLibraryKey, setOpenLibraryKey] = useState(initialData?.openLibraryKey ?? '');
   const [subjects, setSubjects] = useState(initialData?.subjects?.join(', ') ?? '');
 
-<<<<<<< HEAD
-  useEffect(() => {
-    if (initialData) {
-=======
   // Campi specifici per fumetti/serie
   const [seriesTitle, setSeriesTitle] = useState(initialData?.seriesTitle ?? '');
   const [seriesStatus, setSeriesStatus] = useState<NonNullable<Book['seriesStatus']>>(initialData?.seriesStatus ?? 'in_corso');
@@ -81,7 +65,6 @@ export function BookForm({ initialData, onSubmit, onCancel, submitLabel = 'Salva
   useEffect(() => {
     if (initialData) {
       setItemType(initialData.type ?? 'book');
->>>>>>> master
       setTitle(initialData.title ?? '');
       setAuthors(initialData.authors?.join(', ') ?? '');
       setPublisher(initialData.publisher ?? '');
@@ -92,19 +75,6 @@ export function BookForm({ initialData, onSubmit, onCancel, submitLabel = 'Salva
       setCoverUrl(initialData.coverUrl ?? '');
       setOpenLibraryKey(initialData.openLibraryKey ?? '');
       setSubjects(initialData.subjects?.join(', ') ?? '');
-<<<<<<< HEAD
-    }
-  }, [initialData]);
-
-  const handleBookSelect = (result: BookSearchResult) => {
-    setTitle(result.title);
-    setAuthors(result.authors?.join(', ') ?? '');
-    setPublisher(result.publisher ?? '');
-    setPublishDate(result.publishDate ?? '');
-    setPageCount(result.pageCount?.toString() ?? '');
-    setOpenLibraryKey(result.openLibraryKey ?? '');
-    setSubjects(result.subjects?.join(', ') ?? '');
-=======
       setSeriesTitle(initialData.seriesTitle ?? '');
       setSeriesStatus(initialData.seriesStatus ?? 'in_corso');
       setTotalVolumes(initialData.totalVolumes?.toString() ?? '');
@@ -135,7 +105,6 @@ export function BookForm({ initialData, onSubmit, onCancel, submitLabel = 'Salva
     } else {
       setSubjects('');
     }
->>>>>>> master
     setCoverUrl(result.coverUrl ?? '');
     setIsbn13(result.isbn13 ?? result.isbn10 ?? '');
     if (result.language && LANGUAGES.some((l) => l.code === result.language)) {
@@ -143,24 +112,6 @@ export function BookForm({ initialData, onSubmit, onCancel, submitLabel = 'Salva
     }
   };
 
-<<<<<<< HEAD
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!title.trim() || !language) return;
-
-    onSubmit({
-      title: title.trim(),
-      authors: authors.split(',').map((a) => a.trim()).filter(Boolean),
-      publisher: publisher.trim() || undefined,
-      publishDate: publishDate.trim() || undefined,
-      isbn13: isbn13.trim() || undefined,
-      language,
-      pageCount: pageCount ? parseInt(pageCount) : undefined,
-      coverUrl: coverUrl.trim() || undefined,
-      openLibraryKey: openLibraryKey || undefined,
-      subjects: subjects.split(',').map((s) => s.trim()).filter(Boolean),
-    });
-=======
   const handleComicBookSelect = (result: BookSearchResult) => {
     if (!seriesTitle) setSeriesTitle(result.title);
     if (!authors && result.authors?.length) setAuthors(result.authors.join(', '));
@@ -223,83 +174,10 @@ export function BookForm({ initialData, onSubmit, onCancel, submitLabel = 'Salva
         subjects: subjects.split(',').map((s) => s.trim()).filter(Boolean),
       });
     }
->>>>>>> master
   };
 
   const languageOptions = LANGUAGES.map((l) => ({ value: l.code, label: l.label }));
 
-<<<<<<< HEAD
-  return (
-    <form onSubmit={handleSubmit} className="space-y-6">
-      {!initialData && (
-        <div className="bg-foreground/3 rounded-2xl p-4">
-          <p className="text-sm font-medium text-foreground/70 mb-3">Cerca libro</p>
-          <BookSearch onSelect={handleBookSelect} />
-        </div>
-      )}
-
-      <div className="space-y-4">
-        <Input
-          label="Titolo *"
-          value={title}
-          onChange={(e) => setTitle(e.target.value)}
-          placeholder="Il nome del libro"
-          required
-        />
-        <Input
-          label="Autori"
-          value={authors}
-          onChange={(e) => setAuthors(e.target.value)}
-          placeholder="Separati da virgola"
-        />
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <Input
-            label="Editore"
-            value={publisher}
-            onChange={(e) => setPublisher(e.target.value)}
-          />
-          <Input
-            label="Anno di pubblicazione"
-            value={publishDate}
-            onChange={(e) => setPublishDate(e.target.value)}
-          />
-        </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <Input
-            label="ISBN"
-            value={isbn13}
-            onChange={(e) => setIsbn13(e.target.value)}
-          />
-          <Input
-            label="Numero pagine"
-            type="number"
-            value={pageCount}
-            onChange={(e) => setPageCount(e.target.value)}
-          />
-        </div>
-        <Dropdown
-          label="Lingua *"
-          options={languageOptions}
-          value={language}
-          onChange={setLanguage}
-          placeholder="Seleziona lingua"
-        />
-        <Input
-          label="URL Copertina"
-          value={coverUrl}
-          onChange={(e) => setCoverUrl(e.target.value)}
-          placeholder="https://..."
-        />
-        <Input
-          label="Argomenti"
-          value={subjects}
-          onChange={(e) => setSubjects(e.target.value)}
-          placeholder="Separati da virgola"
-        />
-      </div>
-
-      {coverUrl && (
-=======
   const typeBtn = (type: 'book' | 'comic') => {
     const isActive = itemType === type;
     return `flex items-center gap-2 px-4 py-2.5 rounded-xl font-medium text-sm transition-all ${
@@ -505,7 +383,6 @@ export function BookForm({ initialData, onSubmit, onCancel, submitLabel = 'Salva
 
       {/* Anteprima copertina (solo per libri singoli) */}
       {itemType === 'book' && coverUrl && (
->>>>>>> master
         <div className="flex justify-center">
           <img
             src={coverUrl}
@@ -515,17 +392,11 @@ export function BookForm({ initialData, onSubmit, onCancel, submitLabel = 'Salva
         </div>
       )}
 
-<<<<<<< HEAD
-=======
       {/* Bottoni */}
->>>>>>> master
       <div className="flex gap-3 justify-end pt-2">
         <Button type="button" variant="ghost" onClick={onCancel}>
           Annulla
         </Button>
-<<<<<<< HEAD
-        <Button type="submit" disabled={!title.trim() || !language}>
-=======
         <Button
           type="submit"
           disabled={
@@ -534,7 +405,6 @@ export function BookForm({ initialData, onSubmit, onCancel, submitLabel = 'Salva
               : !title.trim() || !language
           }
         >
->>>>>>> master
           {submitLabel}
         </Button>
       </div>

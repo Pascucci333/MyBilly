@@ -1,27 +1,15 @@
-<<<<<<< HEAD
-=======
 import { useState } from 'react';
->>>>>>> master
 import { useNavigate } from 'react-router-dom';
 import { BookForm } from '../components/books/BookForm';
 import { useBooks } from '../hooks/useBooks';
 import { useUserStore } from '../stores/userStore';
 import { toast } from '../components/ui/Toast';
-<<<<<<< HEAD
-=======
 import { Modal } from '../components/ui/Modal';
 import { Button } from '../components/ui/Button';
->>>>>>> master
 import type { Book } from '../types';
 
 export default function BookAddPage() {
   const navigate = useNavigate();
-<<<<<<< HEAD
-  const { addBook } = useBooks();
-  const currentUser = useUserStore((s) => s.currentUser);
-
-  const handleSubmit = async (data: Omit<Book, 'id' | 'addedAt' | 'updatedAt' | 'addedBy'>) => {
-=======
   const { books, addBook } = useBooks();
   const currentUser = useUserStore((s) => s.currentUser);
   const [duplicateWarning, setDuplicateWarning] = useState<{ existing: Book; pending: Omit<Book, 'id' | 'addedAt' | 'updatedAt' | 'addedBy'> } | null>(null);
@@ -41,14 +29,11 @@ export default function BookAddPage() {
       setDuplicateWarning({ existing: duplicate, pending: data });
       return;
     }
->>>>>>> master
     await addBook({ ...data, addedBy: currentUser!.id });
     toast('Libro aggiunto alla libreria!');
     navigate('/');
   };
 
-<<<<<<< HEAD
-=======
   const confirmAdd = async () => {
     if (!duplicateWarning) return;
     await addBook({ ...duplicateWarning.pending, addedBy: currentUser!.id });
@@ -57,13 +42,10 @@ export default function BookAddPage() {
     navigate('/');
   };
 
->>>>>>> master
   return (
     <div className="max-w-2xl mx-auto">
       <h2 className="font-display text-2xl font-bold text-foreground mb-6">Aggiungi libro</h2>
       <BookForm onSubmit={handleSubmit} onCancel={() => navigate('/')} submitLabel="Aggiungi alla libreria" />
-<<<<<<< HEAD
-=======
 
       <Modal open={!!duplicateWarning} onClose={() => setDuplicateWarning(null)} title="⚠️ Possibile duplicato">
         {duplicateWarning && (
@@ -91,7 +73,6 @@ export default function BookAddPage() {
           </div>
         )}
       </Modal>
->>>>>>> master
     </div>
   );
 }

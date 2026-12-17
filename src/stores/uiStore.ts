@@ -22,11 +22,7 @@ function getInitialTheme(): Theme {
 
 export const useUiStore = create<UiState>((set) => ({
   theme: getInitialTheme(),
-<<<<<<< HEAD
-  viewMode: (localStorage.getItem('mybilly_view') as ViewMode) || 'grid',
-=======
   viewMode: (localStorage.getItem('mybilly_view') as ViewMode) || 'list',
->>>>>>> master
   sortOption: (localStorage.getItem('mybilly_sort') as SortOption) || 'addedAt',
   setTheme: (theme) => {
     localStorage.setItem('mybilly_theme', theme);
