@@ -273,7 +273,7 @@ Ogni deploy Hosting deve includere anche l'IPA corrente. Su GitHub Actions viene
 artifacts/MyBilly.ipa
 ```
 
-`npm run deploy` valida che l'IPA sia un archivio ZIP contenente `Payload/*.app/Info.plist`, lo copia in `public/downloads/ios/MyBilly.ipa` e solo dopo esegue il deploy.
+`npm run deploy` valida che l'IPA sia un archivio ZIP contenente `Payload/*.app/Info.plist` e solo dopo esegue il deploy. Il binario non viene caricato direttamente su Firebase Hosting: il workflow GitHub lo pubblica come asset della Release `ios-latest` e il percorso `/downloads/ios/MyBilly.ipa` effettua un redirect stabile a quell'asset. Firebase Hosting Spark infatti rifiuta i binari Mach-O eseguibili.
 
 ### Passo 5.4 - Deploy su Firebase Hosting
 

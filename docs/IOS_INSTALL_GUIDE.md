@@ -20,7 +20,7 @@ Il progetto include `.github/workflows/ios-ipa.yml`, che usa gratuitamente un ru
 - <https://mybilly-11bbd.web.app/downloads/ios/guida-sideloadly.html>
 - <https://mybilly-11bbd.web.app/downloads/ios/>
 
-Il file non contiene credenziali o certificati personali. Sideloadly lo firma sul PC con il tuo Apple ID, quindi puoi installare MyBilly senza un Mac fisico. Il rinnovo con Apple ID gratuito resta necessario circa ogni 7 giorni.
+Il file non contiene credenziali o certificati personali. L'URL Hosting scarica l'asset corrente della Release GitHub `ios-latest` perché Firebase Hosting Spark non accetta direttamente binari iOS eseguibili. Sideloadly lo firma sul PC con il tuo Apple ID, quindi puoi installare MyBilly senza un Mac fisico. Il rinnovo con Apple ID gratuito resta necessario circa ogni 7 giorni.
 
 ## 1. Preparare l'app
 

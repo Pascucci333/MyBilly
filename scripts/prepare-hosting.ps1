@@ -3,7 +3,6 @@ Add-Type -AssemblyName System.IO.Compression.FileSystem
 
 $projectRoot = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
 $ipaSource = Join-Path $projectRoot 'artifacts\MyBilly.ipa'
-$ipaDestination = Join-Path $projectRoot 'public\downloads\ios\MyBilly.ipa'
 $guideSource = Join-Path $projectRoot 'docs\IOS_INSTALL_GUIDE.md'
 
 if (-not (Test-Path -LiteralPath $ipaSource)) {
@@ -38,11 +37,8 @@ finally {
     Remove-Item -LiteralPath $temporaryZip -Force -ErrorAction SilentlyContinue
 }
 
-New-Item -ItemType Directory -Path (Split-Path $ipaDestination) -Force | Out-Null
-Copy-Item -LiteralPath $ipaSource -Destination $ipaDestination -Force
-
 if (-not (Test-Path -LiteralPath $guideSource)) {
     throw "Guida iOS mancante: $guideSource."
 }
 
-Write-Host "IPA validato e copiato in $ipaDestination"
+Write-Host "IPA validato: $ipaSource. Il file verrà pubblicato come asset della Release GitHub ios-latest."

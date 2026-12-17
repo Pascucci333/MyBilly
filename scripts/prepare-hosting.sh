@@ -3,7 +3,6 @@ set -euo pipefail
 
 project_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 ipa_source="$project_root/artifacts/MyBilly.ipa"
-ipa_destination="$project_root/public/downloads/ios/MyBilly.ipa"
 
 if [[ ! -s "$ipa_source" ]]; then
   echo "IPA mancante: $ipa_source" >&2
@@ -20,6 +19,4 @@ if ! unzip -Z1 "$ipa_source" | grep -Eq '^Payload/[^/]+\.app/Info\.plist$'; then
   exit 1
 fi
 
-mkdir -p "$(dirname "$ipa_destination")"
-cp "$ipa_source" "$ipa_destination"
-echo "IPA validato e copiato in $ipa_destination"
+echo "IPA validato: $ipa_source. Il file verrà pubblicato come asset della Release GitHub ios-latest."

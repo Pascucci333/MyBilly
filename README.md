@@ -170,7 +170,7 @@ npx firebase deploy --only firestore    # solo regole + indici
 npx firebase deploy                     # tutto insieme
 ```
 
-Ogni deploy Hosting richiede un IPA reale in `artifacts/MyBilly.ipa`. Il workflow GitHub Actions `Build iOS IPA` lo genera su macOS e il workflow di hosting lo pubblica agli URL stabili:
+Ogni deploy Hosting richiede un IPA reale in `artifacts/MyBilly.ipa`. Il workflow GitHub Actions `Build iOS IPA` lo genera su macOS e lo pubblica nell'asset della GitHub Release `ios-latest`; Firebase Hosting espone il percorso stabile tramite redirect, evitando il limite Spark che vieta file eseguibili nel bundle Hosting:
 
 - <https://mybilly-11bbd.web.app/downloads/ios/MyBilly.ipa>
 - <https://mybilly-11bbd.web.app/downloads/ios/guida-sideloadly.html>

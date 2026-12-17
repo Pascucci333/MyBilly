@@ -18,24 +18,14 @@
         "destination": "/index.html"
       }
     ],
-    "headers": [
+    "redirects": [
       {
         "source": "/downloads/ios/MyBilly.ipa",
-        "headers": [
-          {
-            "key": "Content-Disposition",
-            "value": "attachment; filename=\"MyBilly.ipa\""
-          },
-          {
-            "key": "Content-Type",
-            "value": "application/octet-stream"
-          },
-          {
-            "key": "Cache-Control",
-            "value": "public, max-age=300"
-          }
-        ]
-      },
+        "destination": "https://github.com/Pascucci333/MyBilly/releases/download/ios-latest/MyBilly.ipa",
+        "type": 302
+      }
+    ],
+    "headers": [
       {
         "source": "/downloads/ios/guida-sideloadly.html",
         "headers": [

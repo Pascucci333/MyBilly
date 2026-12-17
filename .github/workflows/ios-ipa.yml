@@ -1,5 +1,8 @@
 name: Build iOS IPA
 
+permissions:
+  contents: write
+
 on:
   workflow_dispatch:
   push:
@@ -65,3 +68,16 @@ jobs:
           path: artifacts/MyBilly.ipa
           if-no-files-found: error
           retention-days: 30
+
+      - name: Publish latest IPA release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view ios-latest >/dev/null 2>&1; then
+            gh release upload ios-latest artifacts/MyBilly.ipa --clobber
+          else
+            gh release create ios-latest artifacts/MyBilly.ipa \
+              --target "$GITHUB_SHA" \
+              --title "MyBilly iOS latest" \
+              --notes "IPA non firmato per Sideloadly, generato automaticamente dal branch main."
+          fi
