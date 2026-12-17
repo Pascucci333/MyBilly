@@ -22,7 +22,7 @@ function getUserAvgRating(ratings?: Record<string, number>): number | null {
   if (!ratings) return null;
   const values = BOOKCLUB_RATING_CATEGORIES
     .map((c) => ratings[c.key])
-    .filter((v): v is number => v != null && v >= 0);
+    .filter((v): v is number => v != null && v > 0);
   if (values.length === 0) return null;
   return values.reduce((a, b) => a + b, 0) / values.length;
 }
@@ -104,7 +104,7 @@ function RatingInput({ value, onChange }: { value?: number; onChange: (v: number
         })}
       </div>
       <span className="min-w-14 text-sm font-bold text-foreground/60 tabular-nums text-right" aria-live="polite">
-        {value == null ? '— / 5' : `${value.toLocaleString('it-IT')} / 5`}
+        {value == null || value === 0 ? 'Nessun voto' : `${value.toLocaleString('it-IT')} / 5`}
       </span>
     </div>
   );

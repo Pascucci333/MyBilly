@@ -16,7 +16,7 @@ function memberRatingAvg(ratings?: Record<string, number>): number | null {
   if (!ratings) return null;
   const vals = BOOKCLUB_RATING_CATEGORIES
     .map((c) => ratings[c.key])
-    .filter((v): v is number => v != null && v >= 0);
+    .filter((v): v is number => v != null && v > 0);
   if (vals.length === 0) return null;
   return vals.reduce((a, b) => a + b, 0) / vals.length;
 }
@@ -161,12 +161,12 @@ export function BookclubStats() {
         if (!vote?.ratings) return;
         BOOKCLUB_RATING_CATEGORIES.forEach((cat) => {
           const v = vote.ratings![cat.key];
-          if (v != null && v >= 0) allVals.push(v);
+          if (v != null && v > 0) allVals.push(v);
         });
       });
       const avg = allVals.length > 0 ? allVals.reduce((a, b) => a + b, 0) / allVals.length : null;
       const voted = new Set(
-        entries.filter((e) => e.memberVotes.find((v) => v.userId === user.id && v.ratings && Object.values(v.ratings).some((r) => r >= 0)))
+        entries.filter((e) => e.memberVotes.find((v) => v.userId === user.id && v.ratings && Object.values(v.ratings).some((r) => r > 0)))
       ).size;
       return { user, avg, voted };
     });
@@ -181,7 +181,7 @@ export function BookclubStats() {
       entries.forEach((e) => {
         e.memberVotes.forEach((v) => {
           const val = v.ratings?.[cat.key];
-          if (val != null && val >= 0) vals.push(val);
+          if (val != null && val > 0) vals.push(val);
         });
       });
       return {
@@ -199,7 +199,7 @@ export function BookclubStats() {
     const ratedSlots = entries.reduce(
       (sum, entry) => sum + entry.memberVotes.reduce(
         (memberSum, vote) => memberSum + BOOKCLUB_RATING_CATEGORIES.filter(
-          (category) => (vote.ratings?.[category.key] ?? -1) >= 0
+          (category) => (vote.ratings?.[category.key] ?? 0) > 0
         ).length,
         0
       ),
